@@ -1,0 +1,587 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحقيق الظابط | R S GAMES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#080d13;--panel:#121b25;--panel2:#19232e;
+ --red:#bd3d43;--gold:#c8a65d;--blue:#3185d2;
+ --white:#eeeae3;--muted:#929da8;--line:#29333e;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Cairo,sans-serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.screen{display:none;min-height:100vh}
+.screen.active{display:block}
+button:active{transform:scale(.98)}
+.topbar{
+ position:sticky;top:0;z-index:10;height:65px;padding:0 15px;
+ display:flex;align-items:center;justify-content:space-between;
+ background:#090e14;border-bottom:1px solid var(--line)
+}
+.brand{font-weight:900;font-size:17px}
+.brand span{color:var(--red)}
+.back{background:#19222c;color:white;border:1px solid var(--line);border-radius:50%;width:39px;height:39px;font-size:22px}
+.container{max-width:760px;margin:auto;padding:20px 15px 110px}
+.logo{font-size:clamp(38px,9vw,65px);font-weight:900}
+.logo span{color:var(--red)}
+.gold{color:var(--gold)}
+.muted{color:var(--muted);font-size:12px;line-height:1.9}
+.redline{height:3px;width:75px;background:var(--red);margin:18px auto}
+.btn{
+ width:100%;padding:13px 15px;border:1px solid var(--line);
+ border-radius:12px;background:#17212b;color:var(--white);
+ font-weight:800;margin-top:10px
+}
+.primary{background:linear-gradient(120deg,#a72e36,#d34a4d);border:0}
+.outline{border-color:#987c42;color:var(--gold)}
+.danger{color:#e27a7d;border-color:#74363b}
+.hero{
+ min-height:100vh;display:flex;align-items:center;justify-content:center;
+ text-align:center;padding:25px;
+ background:
+ radial-gradient(ellipse at 50% 30%,#253b4b 0%,#111c27 35%,#070b10 78%);
+}
+.hero-inner{width:min(100%,390px)}
+.brandline{font-size:11px;letter-spacing:5px;color:var(--gold)}
+.hero p{line-height:2;color:#abb5bf;font-size:13px}
+.hero .btn{padding:15px}
+.formbox,.panel{
+ background:linear-gradient(140deg,#17212b,#0e151d);
+ border:1px solid var(--line);border-radius:16px;padding:17px;margin-bottom:14px
+}
+.field{
+ width:100%;background:#0c131b;color:white;border:1px solid var(--line);
+ border-radius:11px;padding:13px;outline:none;margin-top:8px
+}
+.field:focus{border-color:var(--gold)}
+.title{font-size:25px;font-weight:900;margin:10px 0 2px}
+.sub{color:var(--muted);font-size:12px;margin-bottom:20px}
+.case-grid{display:grid;gap:14px}
+.case-card{
+ overflow:hidden;border:1px solid var(--line);border-radius:16px;
+ background:#111a23
+}
+.case-art{
+ height:145px;position:relative;display:flex;align-items:end;padding:14px;
+ background:linear-gradient(0deg,#070b10,transparent 80%),
+ radial-gradient(circle at 70% 25%,#47515b,#1a2b38 50%,#10151c)
+}
+.case-art.hotel{background:linear-gradient(0deg,#070b10,transparent),linear-gradient(120deg,#202b38,#59616a,#111720)}
+.case-art.office{background:linear-gradient(0deg,#070b10,transparent),linear-gradient(120deg,#302b29,#55453a,#111720)}
+.case-art span{font-size:11px;letter-spacing:3px;color:#e0bd75}
+.case-body{padding:14px}
+.case-body h3{margin:0 0 5px;font-size:19px}
+.case-body p{font-size:12px;color:var(--muted);line-height:1.8;margin:0}
+.case-meta{display:flex;justify-content:space-between;color:var(--gold);font-size:11px;margin-top:12px}
+.case-banner{
+ padding:17px;border:1px solid #64383b;border-radius:15px;
+ background:linear-gradient(110deg,#321a20,#121a23);margin-bottom:18px
+}
+.case-banner h2{margin:5px 0;font-size:20px}
+.case-banner p{font-size:12px;color:#b6bdc4;line-height:1.9;margin:0}
+.cards{display:grid;gap:12px}
+.suspect{
+ display:flex;align-items:center;gap:12px;padding:12px;
+ background:linear-gradient(120deg,#151f29,#0d141c);
+ border:1px solid var(--line);border-radius:14px
+}
+.avatar{
+ width:78px;height:88px;flex-shrink:0;border-radius:10px;
+ overflow:hidden;border:1px solid #65553b;background:#18232d
+}
+.avatar svg{width:100%;height:100%;display:block}
+.suspect-info{flex:1;min-width:0}
+.suspect-info strong{font-size:16px}
+.suspect-info p{font-size:11px;color:var(--gold);margin:2px 0}
+.suspect-info small{font-size:10px;color:var(--muted)}
+.small{
+ background:#1a232c;color:var(--gold);border:1px solid #695632;
+ border-radius:9px;padding:8px 10px;font-size:11px
+}
+.tabs{
+ position:fixed;bottom:0;left:0;right:0;z-index:15;
+ display:flex;gap:5px;padding:8px 7px calc(8px + env(safe-area-inset-bottom));
+ background:#080d12;border-top:1px solid var(--line)
+}
+.tab{flex:1;border:0;background:transparent;color:#818b95;padding:8px 2px;border-radius:12px;font-size:11px}
+.tab.active{background:#20262d;color:white;border-top:2px solid var(--red)}
+.tab b{display:block;font-size:20px}
+.page{display:none}
+.page.active{display:block}
+.evidence{
+ display:flex;align-items:center;gap:12px;padding:13px 0;
+ border-bottom:1px solid var(--line)
+}
+.evidence:last-child{border:0}
+.evidence-icon{
+ width:42px;height:42px;border-radius:10px;background:#202c37;
+ display:grid;place-items:center;color:var(--gold);font-weight:900
+}
+.evidence strong{font-size:13px}
+.evidence small{display:block;color:var(--muted);font-size:11px}
+.chat-profile{display:flex;align-items:center;gap:12px}
+.chat-profile .avatar{width:58px;height:66px}
+.meter{height:7px;background:#29343f;border-radius:20px;overflow:hidden;margin-top:7px}
+.meter i{display:block;width:60%;height:100%;background:linear-gradient(90deg,#287ac9,#c9a45a)}
+.chat-window{
+ min-height:280px;max-height:44vh;overflow:auto;
+ padding:13px;border:1px solid var(--line);border-radius:14px;
+ background:#0b1219;margin-top:12px
+}
+.message{max-width:90%;padding:11px 13px;margin:9px 0;border-radius:12px;font-size:13px;line-height:1.9}
+.message.ai{background:#18232d;border-right:3px solid var(--gold)}
+.message.user{background:#48252a;margin-right:auto}
+.quick{display:flex;gap:7px;overflow:auto;padding:8px 0}
+.quick button{white-space:nowrap;background:#17212a;border:1px solid var(--line);color:#cbd1d7;border-radius:30px;padding:8px 12px;font-size:11px}
+.compose{display:flex;gap:8px}
+.compose input{flex:1;min-width:0}
+.send{width:48px;border:0;border-radius:11px;background:var(--red);color:white;font-size:20px}
+.modal{
+ display:none;position:fixed;inset:0;z-index:30;background:#000c;
+ align-items:center;justify-content:center;padding:18px
+}
+.modal.show{display:flex}
+.modal-box{width:min(100%,390px);padding:20px;border-radius:17px;background:#131d27;border:1px solid var(--line)}
+.modal-box h2{margin-top:0}
+.code{font-size:35px;letter-spacing:9px;color:var(--gold);font-weight:900;text-align:center;padding:15px}
+.notice{font-size:10px;color:var(--muted);line-height:1.8;text-align:center;margin-top:12px}
+.hidden{display:none!important}
+@media(min-width:620px){.case-grid{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<!-- تسجيل الدخول -->
+<section id="login" class="screen active">
+ <div class="hero">
+  <div class="hero-inner">
+   <div class="brandline">R | S GAMES</div>
+   <div class="logo">تحقيق <span>الظابط</span></div>
+   <div class="redline"></div>
+   <p>مرحبًا بك في عالم التحقيقات.<br>كل قضية لها سر، وكل مشتبه به لديه رواية.</p>
+   <div class="formbox">
+    <input id="playerName" class="field" placeholder="اكتب اسم المحقق">
+    <button class="btn primary" onclick="guestLogin()">الدخول كضيف</button>
+    <button class="btn outline" onclick="googleLogin()">المتابعة باستخدام Google</button>
+    <p class="notice" id="loginMessage">يمكنك الدخول كضيف مباشرة. تسجيل Google يحتاج إعداد Firebase.</p>
+   </div>
+   <div class="brandline">INVESTIGATION DIVISION</div>
+  </div>
+ </div>
+</section>
+
+<!-- القائمة -->
+<section id="home" class="screen">
+ <div class="hero">
+  <div class="hero-inner">
+   <div class="brandline">R | S GAMES</div>
+   <div class="logo">تحقيق <span>الظابط</span></div>
+   <div class="redline"></div>
+   <p id="welcomeText">أهلًا أيها المحقق.</p>
+   <button class="btn primary" onclick="showScreen('cases')">اختيار قضية</button>
+   <button class="btn outline" onclick="openRooms()">اللعب مع الأصدقاء</button>
+   <button class="btn" onclick="logout()">تسجيل الخروج</button>
+   <div class="brandline" style="margin-top:35px">YOUR NEXT CASE IS WAITING</div>
+  </div>
+ </div>
+</section>
+
+<!-- القضايا -->
+<section id="cases" class="screen">
+ <header class="topbar">
+  <button class="back" onclick="showScreen('home')">‹</button>
+  <div class="brand">ملفات <span>القضايا</span></div>
+  <span class="gold">CASE FILES</span>
+ </header>
+ <main class="container">
+  <div class="title">اختر قضيتك</div>
+  <div class="sub">كل قضية تحتوي على قصة وشخصيات وأدلة مستقلة.</div>
+  <div class="case-grid" id="caseGrid"></div>
+ </main>
+</section>
+
+<!-- داخل القضية -->
+<section id="game" class="screen">
+ <header class="topbar">
+  <button class="back" onclick="showScreen('cases')">×</button>
+  <div class="brand">تحقيق <span>الظابط</span></div>
+  <button class="small" onclick="showScreen('cases')">القضايا</button>
+ </header>
+ <main class="container">
+  <div class="case-banner">
+   <div class="gold" id="caseNumber">CASE 001</div>
+   <h2 id="caseTitle">سر المنزل القديم</h2>
+   <p id="caseDescription"></p>
+  </div>
+
+  <div id="suspectPage" class="page active">
+   <div class="title">قائمة المشتبه بهم</div>
+   <div class="sub">اختر شخصية لفتح ملفها واستجوابها.</div>
+   <div id="suspectList" class="cards"></div>
+  </div>
+
+  <div id="interrogatePage" class="page">
+   <div class="title">غرفة الاستجواب</div>
+   <div class="sub">اسأل المشتبه به وقارن إجاباته بالأدلة.</div>
+   <div class="panel">
+    <div class="chat-profile">
+     <div class="avatar" id="chatAvatar"></div>
+     <div style="flex:1">
+      <strong id="chatName"></strong>
+      <div class="muted" id="chatRole"></div>
+      <div class="meter"><i id="stressBar"></i></div>
+      <small class="muted" id="stressLabel">التوتر 60%</small>
+     </div>
+    </div>
+   </div>
+   <div id="chatWindow" class="chat-window"></div>
+   <div class="quick">
+    <button onclick="askQuick('أين كنت وقت الحادث؟')">أين كنت وقت الحادث؟</button>
+    <button onclick="askQuick('ما علاقتك بالضحية؟')">ما علاقتك بالضحية؟</button>
+    <button onclick="askQuick('ماذا تعرف عن الدليل؟')">ماذا تعرف عن الدليل؟</button>
+   </div>
+   <div class="compose">
+    <input id="chatInput" class="field" placeholder="اكتب سؤالك..." onkeydown="if(event.key==='Enter')sendQuestion()">
+    <button class="send" onclick="sendQuestion()">↑</button>
+   </div>
+   <p class="notice">المحادثة الحالية تجريبية. ربط AI حقيقي سيكون في مرحلة لاحقة.</p>
+  </div>
+
+  <div id="evidencePage" class="page">
+   <div class="title">غرفة الأدلة</div>
+   <div class="sub">راجع كل دليل قبل اتخاذ قرارك.</div>
+   <div class="panel" id="evidenceList"></div>
+   <div class="panel">
+    <strong>ملاحظات المحقق</strong>
+    <textarea id="notes" class="field" rows="4" placeholder="اكتب ملاحظاتك..."></textarea>
+    <button class="btn outline" onclick="saveNotes()">حفظ الملاحظات</button>
+   </div>
+  </div>
+
+  <div id="accusePage" class="page">
+   <div class="title">قرار المحقق</div>
+   <div class="sub">اختر الشخص الذي ترى أن أقواله تحتاج إلى مراجعة أكثر.</div>
+   <div id="accuseChoices"></div>
+   <div id="result" class="panel hidden"></div>
+  </div>
+ </main>
+ <nav class="tabs">
+  <button class="tab" id="tabEvidence" onclick="page('evidence')"><b>▣</b>الأدلة</button>
+  <button class="tab" id="tabInterrogate" onclick="page('interrogate')"><b>▢</b>الاستجواب</button>
+  <button class="tab active" id="tabSuspect" onclick="page('suspect')"><b>♧</b>المشتبه بهم</button>
+  <button class="tab" id="tabAccuse" onclick="page('accuse')"><b>◎</b>الاتهام</button>
+ </nav>
+</section>
+
+<!-- ملف الشخصية -->
+<div class="modal" id="profileModal">
+ <div class="modal-box">
+  <div id="profileAvatar" class="avatar" style="width:95px;height:110px;margin:auto"></div>
+  <h2 id="profileName"></h2>
+  <p id="profileRole" class="muted"></p>
+  <p class="gold">ملف المشتبه به</p>
+  <p class="muted" id="profileDescription"></p>
+  <button class="btn primary" onclick="beginInterview()">بدء الاستجواب</button>
+  <button class="btn" onclick="closeProfile()">إغلاق</button>
+ </div>
+</div>
+
+<!-- الغرف -->
+<div class="modal" id="roomModal">
+ <div class="modal-box">
+  <h2>اللعب مع الأصدقاء</h2>
+  <p class="muted">أنشئ غرفة أو أدخل كود صديقك.</p>
+  <button class="btn primary" onclick="createRoom()">إنشاء غرفة</button>
+  <div id="roomCreated" class="hidden">
+   <div class="muted">كود غرفتك</div>
+   <div class="code" id="roomCode"></div>
+   <button class="btn outline" onclick="copyCode()">نسخ الكود</button>
+  </div>
+  <hr style="border-color:var(--line);margin:17px 0">
+  <input id="joinCode" class="field" placeholder="أدخل كود الغرفة">
+  <button class="btn outline" onclick="joinRoom()">دخول بكود</button>
+  <p class="notice" id="roomMessage">الغرف حاليًا نموذج واجهة. الاتصال الحقيقي يحتاج خادمًا مشتركًا.</p>
+  <button class="btn" onclick="closeRooms()">إغلاق</button>
+ </div>
+</div>
+
+<script>
+/* إعداد Firebase:
+   ضع بيانات مشروعك مكان القيم أدناه، ثم فعّل Google في Authentication.
+*/
+const firebaseConfig = {
+ apiKey:"ضع_API_KEY_هنا",
+ authDomain:"ضع_AUTH_DOMAIN_هنا",
+ projectId:"ضع_PROJECT_ID_هنا",
+ appId:"ضع_APP_ID_هنا"
+};
+
+let player="";
+let currentCase=0;
+let currentSuspect=0;
+let room="";
+
+const cases=[
+{
+ id:"001",title:"سر المنزل القديم",place:"منزل عائلة راشد",
+ description:"بلاغ غامض داخل منزل قديم. ستة أشخاص كانوا في المكان، لكن رواياتهم لا تتفق. مهمتك مقارنة الإفادات بالأدلة للوصول إلى الحقيقة.",
+ story:"بدأت القضية بعد بلاغ من أحد أفراد العائلة. توجد تناقضات في أقوال الموجودين، ولا بد من مراجعة التسجيلات والرسائل قبل اتخاذ القرار.",
+ evidence:[
+  ["01","مفتاح احتياطي","عُثر عليه قرب مدخل المنزل."],
+  ["02","تسجيل كاميرا الممر","يظهر حركة غير واضحة في الممر."],
+  ["03","رسالة هاتف","رسالة قصيرة لم يتم تفسيرها."],
+  ["04","إفادة الجار","ذكر أنه لاحظ أمرًا غير معتاد."]
+ ],
+ suspects:[
+  {name:"خلود",role:"مالكة المنزل",gender:"f",hair:"long",tone:"#b58b6d",clothes:"#263b4c",risk:"مرتفع",
+   desc:"مالكة المنزل. تقول إنها كانت تتنقل بين المطبخ والممر.",
+   intro:"أنا لا أفهم لماذا تستجوبونني. هذا منزلي، وأريد أن أعرف ماذا حدث.",
+   answers:["كنت في المنزل، لكنني كنت أتنقل بين المطبخ والممر.","راشد من العائلة. كانت بيننا خلافات عادية.","هناك مفتاح احتياطي، وأكثر من شخص يعرف مكانه.","لا أعرف ماذا أظهر تسجيل الكاميرا."]},
+  {name:"مها",role:"حاملة المفاتيح",gender:"f",hair:"short",tone:"#c58e70",clothes:"#5b4639",risk:"متوسط",
+   desc:"تعمل في المنزل وتعرف أماكن المفاتيح.",
+   intro:"أنا فقط أريد أن ينتهي هذا الموضوع. لا أحب المشاكل.",
+   answers:["كنت قرب المدخل لفترة قصيرة ثم غادرت.","كنت أعرف راشد منذ سنوات.","كان هناك مفتاح إضافي، لكن لا أعرف من استخدمه.","سمعت عن التسجيل ولم أشاهده."]},
+  {name:"رهف",role:"مشرفة الأنشطة — الأخت الكبرى",gender:"f",hair:"hijab",tone:"#bd9278",clothes:"#89735a",risk:"منخفض",
+   desc:"الأخت الكبرى. تقول إنها كانت في الصالة أغلب الوقت.",
+   intro:"أنا متعاونة معكم، لكن أرجو أن تكون أسئلتكم واضحة.",
+   answers:["كنت في الصالة أغلب الوقت، وأعتقد أن أحدًا رآني.","كان بيننا نقاش قبل أيام، لكنه لم يكن أمرًا كبيرًا.","لا أحتفظ بالمفتاح ولا أعرف مكانه الحالي.","إذا كان التسجيل واضحًا فسيكون مفيدًا."]},
+  {name:"قمر",role:"طالبة جامعية",gender:"f",hair:"long",tone:"#d1a083",clothes:"#344657",risk:"متوسط",
+   desc:"طالبة جامعية تعرف العائلة منذ سنوات.",
+   intro:"لم أتوقع أن أكون ضمن قائمة المشتبه بهم. سأقول ما أعرفه.",
+   answers:["كنت خارج المنزل لبعض الوقت ثم عدت.","كان يساعدني في بعض الأمور الدراسية.","رأيت المفتاح مرة على الطاولة.","يمكن للتسجيل توضيح وقت دخول وخروج الأشخاص."]},
+  {name:"أملاك",role:"ممرضة الدار",gender:"f",hair:"hijab",tone:"#a97860",clothes:"#45605e",risk:"متوسط",
+   desc:"ممرضة الدار وأمينة خزانة الأدوية.",
+   intro:"أنا أعمل هنا، ولا علاقة لي بما يجري خارج عملي.",
+   answers:["كنت في غرفة العمل أرتب بعض الملفات.","كان يزور المكان أحيانًا.","لا أملك مفتاح المنزل.","يمكنكم مقارنة وقت التسجيل مع الإفادات."]},
+  {name:"غدير",role:"شاهدة الدار",gender:"f",hair:"curly",tone:"#c88e70",clothes:"#4b3946",risk:"منخفض",
+   desc:"أصغر المقيمات. تقول إنها سمعت صوتًا في الممر.",
+   intro:"أنا خائفة من أن أقول شيئًا غير صحيح، لكنني سأساعدكم.",
+   answers:["كنت في غرفتي وسمعت صوتًا في الممر.","كان يتحدث مع الجميع.","سمعت أحدهم يسأل عن المفتاح.","ربما التسجيل يوضح من كان في الممر."]}
+ ]
+},
+{
+ id:"002",title:"فندق منتصف الليل",place:"فندق النخبة",
+ description:"بلاغ عن اختفاء أحد النزلاء. ستة أشخاص كانوا في الفندق، وكل واحد منهم يروي قصة مختلفة عن تلك الليلة.",
+ story:"وصل فريق التحقيق إلى الفندق بعد بلاغ عن اختفاء نزيل. سجل الاستقبال لا يتطابق مع بعض الإفادات.",
+ evidence:[
+  ["01","بطاقة غرفة","بطاقة دخول وُجدت قرب المصعد."],
+  ["02","سجل الاستقبال","هناك اختلاف بين وقت التسجيل ووقت المغادرة."],
+  ["03","كاميرا المصعد","تسجيل يحتاج إلى مراجعة."],
+  ["04","إيصال مطعم","إيصال يحمل توقيتًا مهمًا."]
+ ],
+ suspects:[
+  {name:"ليان",role:"مديرة الفندق",gender:"f",hair:"long",tone:"#d0a18a",clothes:"#34445a",risk:"مرتفع",desc:"مديرة الفندق وتعرف تفاصيل الحجوزات.",intro:"أنا مسؤولة عن الفندق، لكنني لا أعرف أين ذهب النزيل.",answers:["كنت في مكتب الإدارة.","لم أره بعد تسجيل دخوله.","البطاقات تسجل آليًا.","السجل الموجود لدي هو السجل الرسمي."]},
+  {name:"سارة",role:"موظفة الاستقبال",gender:"f",hair:"short",tone:"#b77e68",clothes:"#52616a",risk:"متوسط",desc:"موظفة الاستقبال في المناوبة.",intro:"كنت أعمل في الاستقبال طوال المناوبة.",answers:["كنت خلف مكتب الاستقبال.","تحدثت معه عند وصوله فقط.","لا أملك صلاحية تعديل السجلات.","لا أتذكر أنني شاهدت المصعد."]},
+  {name:"راشد",role:"نزيل في الطابق الثالث",gender:"m",hair:"short",tone:"#b98266",clothes:"#374657",risk:"متوسط",desc:"نزيل يقول إنه لم يغادر غرفته.",intro:"أنا مجرد نزيل، لا علاقة لي بما حدث.",answers:["كنت في غرفتي معظم الوقت.","لا أعرف النزيل جيدًا.","بطاقتي معي طوال الوقت.","لم أشاهد التسجيل."]},
+  {name:"نورة",role:"عاملة خدمات",gender:"f",hair:"hijab",tone:"#d0a084",clothes:"#56634f",risk:"منخفض",desc:"تعمل في خدمات الطوابق.",intro:"أنا أعمل في الطوابق ولا أعرف تفاصيل النزلاء.",answers:["كنت في الطابق الثاني.","رأيته مرة في الممر.","لا أستخدم بطاقات النزلاء.","لم أكن قرب المصعد."]},
+  {name:"ماجد",role:"حارس الأمن",gender:"m",hair:"short",tone:"#986c58",clothes:"#263a4a",risk:"متوسط",desc:"مسؤول الأمن في الفندق.",intro:"الكاميرات تحت مسؤوليتي، وأنا مستعد للتعاون.",answers:["كنت في غرفة المراقبة.","لم أتحدث معه.","كل التسجيلات محفوظة.","أحتاج إلى مراجعة الوقت بدقة."]},
+  {name:"ريم",role:"صديقة النزيل",gender:"f",hair:"curly",tone:"#b98572",clothes:"#594252",risk:"مرتفع",desc:"كانت تعرف النزيل قبل وصوله للفندق.",intro:"لا أريد أن تتحول زيارتي إلى مشكلة.",answers:["وصلت بعده بوقت قصير.","كانت بيننا معرفة قديمة.","لم أحمل بطاقة غرفته.","لا أستطيع تذكر الوقت بالضبط."]}
+ ]
+},
+{
+ id:"003",title:"الرسالة الأخيرة",place:"مبنى شركة النور",
+ description:"رسالة مجهولة وصلت إلى موظفي الشركة قبل إغلاق المكتب. هناك خلافات قديمة ومعلومات لا يريد أحد كشفها.",
+ story:"بدأ التحقيق بعد العثور على رسالة مجهولة في مكتب الإدارة. على المحقق معرفة من كتب الرسالة ولماذا.",
+ evidence:[
+  ["01","رسالة مجهولة","ورقة تحمل جملة قصيرة دون توقيع."],
+  ["02","حاسوب المكتب","ملف محفوظ باسم غير معتاد."],
+  ["03","سجل الدخول","أسماء دخلت المبنى في وقت متأخر."],
+  ["04","ملاحظة ورقية","تحتوي على موعد ومكان."]
+ ],
+ suspects:[
+  {name:"دانة",role:"مديرة الموارد البشرية",gender:"f",hair:"long",tone:"#c18b72",clothes:"#35455c",risk:"مرتفع",desc:"تتعامل مع ملفات الموظفين.",intro:"أنا لا أعرف من أرسل الرسالة، لكنني أعرف أنها سببت توترًا.",answers:["كنت في مكتبي.","كانت هناك خلافات إدارية.","لا أملك الملف الذي تتحدث عنه.","لا أتذكر من دخل بعدي."]},
+  {name:"يوسف",role:"محاسب الشركة",gender:"m",hair:"short",tone:"#a9785f",clothes:"#344657",risk:"متوسط",desc:"مسؤول عن الحسابات.",intro:"أنا أعمل في الحسابات ولا علاقة لي بالرسائل.",answers:["كنت أراجع الحسابات.","لم تكن لدي مشكلة معه.","الملفات محفوظة على النظام.","غادرت قبل إغلاق المبنى."]},
+  {name:"مريم",role:"مساعدة المدير",gender:"f",hair:"hijab",tone:"#d2a083",clothes:"#52605d",risk:"متوسط",desc:"مساعدة المدير وتعرف جدول مواعيده.",intro:"أنا فقط أنفذ المهام المطلوبة مني.",answers:["كنت أرتب جدول الاجتماعات.","سمعت عن خلاف قديم.","لا أعرف من كتب الرسالة.","كان المكتب مفتوحًا لبعض الوقت."]},
+  {name:"خالد",role:"مسؤول تقنية المعلومات",gender:"m",hair:"curly",tone:"#bd896c",clothes:"#3d4658",risk:"منخفض",desc:"مسؤول عن أجهزة الشركة.",intro:"يمكنني فحص الحاسوب إذا احتجتم.",answers:["كنت في غرفة الأجهزة.","لا أعرف من أرسل الرسالة.","الملف يمكن فحصه.","سجل الدخول محفوظ."]},
+  {name:"هيا",role:"موظفة في الإدارة",gender:"f",hair:"long",tone:"#ad7c66",clothes:"#564452",risk:"متوسط",desc:"موظفة تعمل قرب مكتب المدير.",intro:"لا أريد أن أتهم أحدًا دون دليل.",answers:["كنت أعمل في مكتبي.","سمعت نقاشًا قبل أيام.","لم أكتب أي رسالة.","غادرت مع نهاية الدوام."]},
+  {name:"سالم",role:"مدير العمليات",gender:"m",hair:"short",tone:"#d0a080",clothes:"#4b514b",risk:"مرتفع",desc:"مدير العمليات ويعرف تفاصيل العمل.",intro:"هذه الشركة فيها أسرار عمل، لكن لا يوجد ما أخفيه.",answers:["كنت أراجع تقريرًا.","كانت هناك مشكلة في أحد المشاريع.","لم أرسل أي رسالة.","يمكنكم مراجعة سجل الدخول."]}
+ ]
+}
+];
+
+function showScreen(id){
+ document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+}
+function guestLogin(){
+ const name=document.getElementById("playerName").value.trim();
+ if(!name){document.getElementById("loginMessage").textContent="اكتب اسم المحقق أولًا.";return}
+ player=name;
+ document.getElementById("welcomeText").textContent="أهلًا أيها المحقق "+player;
+ showScreen("home");
+}
+function logout(){player="";document.getElementById("playerName").value="";showScreen("login")}
+function googleLogin(){
+ document.getElementById("loginMessage").textContent=
+ "لتفعيل Google: أنشئ مشروع Firebase، فعّل Authentication ثم Google، وضع بيانات مشروعك في firebaseConfig داخل الكود.";
+}
+function renderCases(){
+ const grid=document.getElementById("caseGrid");
+ grid.innerHTML="";
+ cases.forEach((c,i)=>{
+  const el=document.createElement("div");
+  el.className="case-card";
+  const style=i===1?"hotel":i===2?"office":"";
+  el.innerHTML=`
+   <div class="case-art ${style}"><span>CASE FILE / ${c.id}</span></div>
+   <div class="case-body">
+    <h3>${c.title}</h3><p>${c.description}</p>
+    <div class="case-meta"><span>${c.suspects.length} مشتبه بهم</span><span>${c.evidence.length} أدلة</span></div>
+    <button class="btn primary" onclick="openCase(${i})">ابدأ التحقيق</button>
+   </div>`;
+  grid.appendChild(el);
+ });
+}
+function openCase(i){
+ currentCase=i;
+ const c=cases[i];
+ document.getElementById("caseNumber").textContent="CASE "+c.id;
+ document.getElementById("caseTitle").textContent=c.title;
+ document.getElementById("caseDescription").textContent=c.description;
+ renderSuspects();renderEvidence();renderAccusations();
+ showScreen("game");page("suspect");
+}
+function avatarSVG(s){
+ const hair=s.hair;
+ const female=s.gender==="f";
+ let hairShape="";
+ if(hair==="hijab"){
+  hairShape=`<path d="M23 48 Q18 5 50 5 Q82 5 77 48 L86 92 L14 92Z" fill="${s.clothes}"/><path d="M30 34 Q50 12 70 34 L73 68 Q50 83 27 68Z" fill="${s.tone}"/>`;
+ }else{
+  hairShape=`<path d="M23 39 Q17 3 50 7 Q83 3 77 39 L73 63 Q68 25 50 27 Q30 24 27 63Z" fill="${hair==="curly"?"#30251f":"#211d1d"}"/>`;
+ }
+ return `<svg viewBox="0 0 100 115" xmlns="http://www.w3.org/2000/svg">
+ <defs><linearGradient id="bg${s.name}" x2="1" y2="1"><stop stop-color="#394b59"/><stop offset="1" stop-color="#101820"/></linearGradient></defs>
+ <rect width="100" height="115" fill="url(#bg${s.name})"/>
+ <circle cx="50" cy="39" r="23" fill="${s.tone}"/>
+ ${hairShape}
+ <path d="M27 34 Q50 22 73 34" fill="none" stroke="#30251f" stroke-width="4"/>
+ <ellipse cx="41" cy="43" rx="2" ry="1.5" fill="#1a1716"/><ellipse cx="59" cy="43" rx="2" ry="1.5" fill="#1a1716"/>
+ <path d="M44 57 Q50 61 56 57" fill="none" stroke="#6b403b" stroke-width="1.5"/>
+ <path d="M18 115 Q19 75 50 72 Q81 75 82 115" fill="${s.clothes}"/>
+ <path d="M37 75 L50 94 L63 75" fill="#d1c6b3" opacity=".65"/>
+ <rect y="104" width="100" height="11" fill="#070b10" opacity=".5"/>
+ </svg>`;
+}
+function renderSuspects(){
+ const wrap=document.getElementById("suspectList");
+ wrap.innerHTML="";
+ cases[currentCase].suspects.forEach((s,i)=>{
+  const el=document.createElement("div");
+  el.className="suspect";
+  el.innerHTML=`<div class="avatar">${avatarSVG(s)}</div>
+   <div class="suspect-info"><strong>${s.name}</strong><p>${s.role}</p><small>ملف ${String(i+1).padStart(2,"0")} · ${s.risk} الشك</small></div>
+   <button class="small" onclick="openProfile(${i})">الملف</button>`;
+  wrap.appendChild(el);
+ });
+}
+function openProfile(i){
+ currentSuspect=i;
+ const s=cases[currentCase].suspects[i];
+ document.getElementById("profileAvatar").innerHTML=avatarSVG(s);
+ document.getElementById("profileName").textContent=s.name;
+ document.getElementById("profileRole").textContent=s.role;
+ document.getElementById("profileDescription").textContent=s.desc;
+ document.getElementById("profileModal").classList.add("show");
+}
+function closeProfile(){document.getElementById("profileModal").classList.remove("show")}
+function beginInterview(){
+ closeProfile();
+ const s=cases[currentCase].suspects[currentSuspect];
+ document.getElementById("chatAvatar").innerHTML=avatarSVG(s);
+ document.getElementById("chatName").textContent=s.name;
+ document.getElementById("chatRole").textContent=s.role;
+ document.getElementById("chatWindow").innerHTML="";
+ addMessage(s.intro,"ai");
+ page("interrogate");
+}
+function addMessage(text,type){
+ const d=document.createElement("div");
+ d.className="message "+type;d.textContent=text;
+ const box=document.getElementById("chatWindow");
+ box.appendChild(d);box.scrollTop=box.scrollHeight;
+}
+function sendQuestion(){
+ const input=document.getElementById("chatInput");
+ const q=input.value.trim();if(!q)return;
+ addMessage(q,"user");input.value="";
+ const s=cases[currentCase].suspects[currentSuspect];
+ const n=q.includes("أين")||q.includes("وقت")?0:
+ q.includes("علاقة")||q.includes("الضحية")?1:
+ q.includes("دليل")||q.includes("مفتاح")||q.includes("رسالة")?2:3;
+ addMessage(s.answers[n],"ai");
+ const stress=Math.min(95,60+document.querySelectorAll("#chatWindow .user").length*5);
+ document.getElementById("stressBar").style.width=stress+"%";
+ document.getElementById("stressLabel").textContent="التوتر "+stress+"%";
+}
+function askQuick(q){document.getElementById("chatInput").value=q;sendQuestion()}
+function renderEvidence(){
+ const list=document.getElementById("evidenceList");
+ list.innerHTML="";
+ cases[currentCase].evidence.forEach(e=>{
+  const row=document.createElement("div");row.className="evidence";
+  row.innerHTML=`<div class="evidence-icon">${e[0]}</div><div><strong>${e[1]}</strong><small>${e[2]}</small></div>`;
+  list.appendChild(row);
+ });
+ document.getElementById("notes").value="";
+}
+function saveNotes(){alert("تم حفظ الملاحظات في هذه الجلسة.")}
+function renderAccusations(){
+ const box=document.getElementById("accuseChoices");
+ box.innerHTML="";
+ cases[currentCase].suspects.forEach((s,i)=>{
+  const b=document.createElement("button");
+  b.className="btn";b.textContent="اختيار "+s.name;
+  b.onclick=()=>showResult(i);
+  box.appendChild(b);
+ });
+ document.getElementById("result").classList.add("hidden");
+}
+function showResult(i){
+ const s=cases[currentCase].suspects[i];
+ const result=document.getElementById("result");
+ result.classList.remove("hidden");
+ result.innerHTML=`<h3>تم تسجيل قرارك</h3><p class="muted">اخترت ${s.name}. تم حفظ اختيارك كتقرير أولي للمحقق. لا يمكن تأكيد النتيجة قبل مراجعة جميع الأدلة والإفادات.</p><button class="btn outline" onclick="page('suspect')">مراجعة المشتبه بهم</button>`;
+}
+function page(name){
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+ document.getElementById(name+"Page").classList.add("active");
+ document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+ const map={suspect:"tabSuspect",interrogate:"tabInterrogate",evidence:"tabEvidence",accuse:"tabAccuse"};
+ document.getElementById(map[name]).classList.add("active");
+}
+function openRooms(){document.getElementById("roomModal").classList.add("show")}
+function closeRooms(){document.getElementById("roomModal").classList.remove("show")}
+function createRoom(){
+ room=String(Math.floor(100000+Math.random()*900000));
+ document.getElementById("roomCode").textContent=room;
+ document.getElementById("roomCreated").classList.remove("hidden");
+ document.getElementById("roomMessage").textContent="تم إنشاء كود تجريبي. ربط الأصدقاء يتطلب خادمًا مشتركًا.";
+}
+function copyCode(){
+ if(navigator.clipboard)navigator.clipboard.writeText(room);
+ document.getElementById("roomMessage").textContent="حاول نسخ الكود ومشاركته.";
+}
+function joinRoom(){
+ const code=document.getElementById("joinCode").value.trim();
+ document.getElementById("roomMessage").textContent=
+ code.length===6?"الكود مقبول شكليًا، لكن الاتصال الفعلي بالغرفة يحتاج إلى خادم.":"أدخل كودًا من 6 أرقام.";
+}
+renderCases();
+</script>
+
+<!-- لتفعيل Google لاحقًا:
+1. أنشئ مشروع Firebase.
+2. فعّل Authentication > Google.
+3. أضف نطاق موقعك إلى Authorized domains.
+4. أضف Firebase SDK وإعدادات المشروع ثم نفذ signInWithPopup.
+-->
+</body>
+</html>
